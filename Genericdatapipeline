@@ -1,0 +1,61 @@
+#include <iostream>
+#include <vector>
+#include <type_traits>
+
+using namespace std;
+
+// Equivalent constraint for integral or floating-point types in older C++ standards
+template <typename T>
+using EnableIfNumeric = typename enable_if<is_arithmetic<T>::value, bool>::type;
+
+template <typename T, EnableIfNumeric<T> = true>
+vector<T> processData(const vector<T>& data)
+{
+    vector<T> result;
+
+    for (T value : data)
+    {
+        if (value > 0)
+        {
+            result.push_back(value * 2);
+        }
+    }
+
+    return result;
+}
+
+template <typename T, EnableIfNumeric<T> = true>
+T calculateSum(const vector<T>& data)
+{
+    T sum = 0;
+
+    for (T value : data)
+    {
+        sum += value;
+    }
+
+    return sum;
+}
+
+int main()
+{
+    vector<int> data = {-5, 10, 20, -3, 15, 30};
+    vector<int> result = processData(data);
+
+    cout << "Original Data: ";
+    for (int value : data)
+    {
+        cout << value << " ";
+    }
+
+    cout << "\nProcessed Data: ";
+    for (int value : result)
+    {
+        cout << value << " ";
+    }
+
+    int total = calculateSum(result);
+    cout << "\nSum of Processed Data: " << total << endl;
+
+    return 0;
+}
